@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Recognition 💖</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+body {
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: white;
+    text-align: center;
+    overflow: hidden;
+}
+
+/* Background Image */
+.bg {
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    background: url('bg.jpg') no-repeat center center/cover; /* CHANGE THIS */
+    z-index: -2;
+}
+
+/* Gradient overlay for aesthetic */
+.overlay {
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(to top, rgba(0,0,0,0.7), rgba(0,0,0,0.3));
+    z-index: -1;
+}
+
+.container {
+    max-width: 800px;
+    padding: 25px;
+    background: rgba(0,0,0,0.4);
+    border-radius: 20px;
+    backdrop-filter: blur(12px);
+    animation: fadeIn 2s ease;
+}
+
+h1 {
+    font-size: 2.3rem;
+    margin-bottom: 20px;
+}
+
+#text {
+    font-size: 1.2rem;
+    line-height: 1.6;
+}
+
+/* Cursor */
+.cursor {
+    display: inline-block;
+    width: 2px;
+    background: white;
+    margin-left: 5px;
+    animation: blink 1s infinite;
+}
+
+@keyframes blink {
+    50% { opacity: 0; }
+}
+
+@keyframes fadeIn {
+    from {opacity: 0; transform: translateY(20px);}
+    to {opacity: 1; transform: translateY(0);}
+}
+
+/* Tap to start button (important for mobile) */
+#startBtn {
+    position: fixed;
+    bottom: 30px;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 20px;
+    background: rgba(255,255,255,0.2);
+    color: white;
+    cursor: pointer;
+}
+</style>
+</head>
+
+<body>
+
+<div class="bg"></div>
+<div class="overlay"></div>
+
+<div class="container">
+    <h1>For You 💖</h1>
+    <p id="text"></p><span class="cursor"></span>
+</div>
+
+<button id="startBtn">Tap to play music 🎵</button>
+
+<audio id="bgMusic" loop>
+    <source src="music.mp3" type="audio/mpeg"> <!-- CHANGE FILE NAME IF NEEDED -->
+</audio>
+
+<script>
+const message = `Play the music and let it start first before reading hehe. Congratulations dol! Galing mo talaga makahakot awards and very well deserve mo talaga yung mga achievements, tbh I was supposed to watch recognition there but had an emergency here so I didn't get to come and I was kinda about to give you something as a gift since galing mo talaga eh haha, eh hindi naman nakapunta so itong bati na lang bibigay ko, sorry if ganto lang bigay ko at panigurado may mga nagbigay sayo mga maayos na regalo like roses, plushies, etc. Congratulations again dol!! sana makakuha ako ng katalinuhan mo haha. keep it up future LJ Engineer & award collector`;
+
+const words = message.split(" ");
+let i = 0;
+
+function typeWord() {
+    if (i < words.length) {
+        document.getElementById("text").innerHTML += words[i] + " ";
+        i++;
+        setTimeout(typeWord, 230);
+    }
+}
+
+typeWord();
+
+// Try autoplay
+const music = document.getElementById("bgMusic");
+
+window.addEventListener("load", () => {
+    music.play().catch(() => {
+        // Autoplay blocked
+        document.getElementById("startBtn").style.display = "block";
+    });
+});
+
+// Manual start (for mobile)
+document.getElementById("startBtn").addEventListener("click", () => {
+    music.play();
+    document.getElementById("startBtn").style.display = "none";
+});
+</script>
+
+</body>
+</html>
